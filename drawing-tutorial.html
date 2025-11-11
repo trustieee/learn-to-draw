@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn to Draw!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .selection-screen {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .drawing-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .drawing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+        }
+
+        .drawing-card h3 {
+            color: #667eea;
+            text-align: center;
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .drawing-card .icon {
+            font-size: 4em;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .tutorial-screen {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .tutorial-screen.active {
+            display: block;
+        }
+
+        .tutorial-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .tutorial-title {
+            color: #667eea;
+            font-size: 2em;
+        }
+
+        .back-to-menu {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .back-to-menu:hover {
+            background: #c0392b;
+        }
+
+        .step-indicator {
+            text-align: center;
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .step-content {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .step-image {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+            border: 3px solid #667eea;
+            border-radius: 10px;
+        }
+
+        .step-instruction {
+            font-size: 1.3em;
+            color: #333;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .nav-button {
+            flex: 1;
+            padding: 15px 30px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .nav-button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .prev-button {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .prev-button:hover:not(:disabled) {
+            background: #7f8c8d;
+        }
+
+        .next-button {
+            background: #2ecc71;
+            color: white;
+        }
+
+        .next-button:hover:not(:disabled) {
+            background: #27ae60;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            .tutorial-title {
+                font-size: 1.5em;
+            }
+
+            .step-instruction {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Learn to Draw! 🎨</h1>
+
+        <!-- Selection Screen -->
+        <div id="selectionScreen" class="selection-screen">
+            <div class="drawing-card" onclick="startTutorial('cat')">
+                <h3>Cat</h3>
+                <div class="icon">🐱</div>
+            </div>
+            <div class="drawing-card" onclick="startTutorial('house')">
+                <h3>House</h3>
+                <div class="icon">🏠</div>
+            </div>
+            <div class="drawing-card" onclick="startTutorial('flower')">
+                <h3>Flower</h3>
+                <div class="icon">🌸</div>
+            </div>
+            <div class="drawing-card" onclick="startTutorial('car')">
+                <h3>Car</h3>
+                <div class="icon">🚗</div>
+            </div>
+        </div>
+
+        <!-- Tutorial Screen -->
+        <div id="tutorialScreen" class="tutorial-screen">
+            <div class="tutorial-header">
+                <h2 class="tutorial-title" id="tutorialTitle"></h2>
+                <button class="back-to-menu" onclick="backToMenu()">Back to Menu</button>
+            </div>
+
+            <div class="step-indicator" id="stepIndicator"></div>
+
+            <div class="step-content">
+                <div class="step-instruction" id="stepInstruction"></div>
+            </div>
+
+            <div class="navigation">
+                <button class="nav-button prev-button" id="prevButton" onclick="previousStep()">
+                    ← Previous
+                </button>
+                <button class="nav-button next-button" id="nextButton" onclick="nextStep()">
+                    Next →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Drawing tutorials data
+        const tutorials = {
+            cat: {
+                title: "How to Draw a Cat",
+                steps: [
+                    "Draw a big circle for the head",
+                    "Add two pointy triangles on top for ears",
+                    "Draw two dots for eyes and a small triangle for the nose",
+                    "Add a curved line under the nose for the mouth (make it smile!)",
+                    "Draw three lines on each side for whiskers",
+                    "Draw an oval body below the head",
+                    "Add four legs - two in front and two in back",
+                    "Draw a long curved tail",
+                    "Color your cat however you like!"
+                ]
+            },
+            house: {
+                title: "How to Draw a House",
+                steps: [
+                    "Draw a big square or rectangle for the main part of the house",
+                    "Draw a triangle on top for the roof",
+                    "Add a rectangle for the door",
+                    "Draw two squares for windows",
+                    "Add a small rectangle on the door for a doorknob",
+                    "Draw small squares inside the windows for window panes",
+                    "Add a small rectangle on the roof for a chimney",
+                    "Draw some smoke coming out of the chimney (curvy lines)",
+                    "Color your house with your favorite colors!"
+                ]
+            },
+            flower: {
+                title: "How to Draw a Flower",
+                steps: [
+                    "Draw a small circle in the middle (this is the center)",
+                    "Draw 5 or 6 oval petals around the circle",
+                    "Draw a long line down from the flower for the stem",
+                    "Add two curved lines from the stem for leaves",
+                    "Add details: lines in the center circle",
+                    "Draw veins in the leaves (small lines)",
+                    "Add grass at the bottom with short lines",
+                    "Maybe add a sun in the corner!",
+                    "Color your flower - make it bright and beautiful!"
+                ]
+            },
+            car: {
+                title: "How to Draw a Car",
+                steps: [
+                    "Draw a long rectangle for the body of the car",
+                    "Draw a smaller rectangle on top for the cabin",
+                    "Round the corners to make it look more like a car",
+                    "Draw two circles at the bottom for wheels",
+                    "Draw smaller circles inside the wheels for hubcaps",
+                    "Add two rectangles on the cabin for windows",
+                    "Draw two small circles at the front for headlights",
+                    "Add a small rectangle at the back for the license plate",
+                    "Color your car - what's your favorite color?"
+                ]
+            }
+        };
+
+        let currentTutorial = null;
+        let currentStep = 0;
+
+        function startTutorial(tutorialName) {
+            currentTutorial = tutorials[tutorialName];
+            currentStep = 0;
+            
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('tutorialScreen').classList.add('active');
+            document.getElementById('tutorialTitle').textContent = currentTutorial.title;
+            
+            updateStep();
+        }
+
+        function updateStep() {
+            const stepIndicator = document.getElementById('stepIndicator');
+            const stepInstruction = document.getElementById('stepInstruction');
+            const prevButton = document.getElementById('prevButton');
+            const nextButton = document.getElementById('nextButton');
+
+            stepIndicator.textContent = `Step ${currentStep + 1} of ${currentTutorial.steps.length}`;
+            stepInstruction.textContent = currentTutorial.steps[currentStep];
+
+            prevButton.disabled = currentStep === 0;
+            nextButton.disabled = currentStep === currentTutorial.steps.length - 1;
+        }
+
+        function nextStep() {
+            if (currentStep < currentTutorial.steps.length - 1) {
+                currentStep++;
+                updateStep();
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                updateStep();
+            }
+        }
+
+        function backToMenu() {
+            document.getElementById('tutorialScreen').classList.remove('active');
+            document.getElementById('selectionScreen').style.display = 'grid';
+            currentTutorial = null;
+            currentStep = 0;
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (!currentTutorial) return;
+
+            if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+                previousStep();
+            } else if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+                nextStep();
+            } else if (event.key === 'Escape') {
+                backToMenu();
+            }
+        });
+    </script>
+</body>
+</html>

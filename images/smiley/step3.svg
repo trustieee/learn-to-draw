@@ -1,0 +1,11 @@
+<svg width="600" height="600" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="600" fill="white"/>
+  <!-- Big circle -->
+  <circle cx="300" cy="300" r="150" fill="none" stroke="black" stroke-width="4"/>
+  <!-- Eyes -->
+  <circle cx="260" cy="270" r="20" fill="black"/>
+  <circle cx="340" cy="270" r="20" fill="black"/>
+  
+  <!-- Step 3: Add big smile -->
+  <path d="M 220 330 Q 300 390 380 330" fill="none" stroke="black" stroke-width="5" stroke-linecap="round"/>
+</svg>

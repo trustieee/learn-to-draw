@@ -1,0 +1,5 @@
+<svg width="600" height="600" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="600" fill="white"/>
+  <!-- Step 3: Top -> bottom right -> upper left -->
+  <polyline points="260,280 300,200 340,280 362,380 205,275" fill="none" stroke="black" stroke-width="4" stroke-linejoin="miter"/>
+</svg>

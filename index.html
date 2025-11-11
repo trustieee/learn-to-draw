@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Learn to Draw!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Learn to Draw! 🎨</h1>
+
+        <!-- Selection Screen -->
+        <div id="selectionScreen" class="selection-screen">
+            <div class="drawing-card" data-tutorial="cat">
+                <h3>Cat</h3>
+                <div class="icon">🐱</div>
+            </div>
+            <div class="drawing-card" data-tutorial="flower">
+                <h3>Flower</h3>
+                <div class="icon">🌸</div>
+            </div>
+            <div class="drawing-card" data-tutorial="smiley">
+                <h3>Smiley Face</h3>
+                <div class="icon">😊</div>
+            </div>
+            <div class="drawing-card" data-tutorial="star">
+                <h3>Star</h3>
+                <div class="icon">⭐</div>
+            </div>
+        </div>
+
+        <!-- Tutorial Screen -->
+        <div id="tutorialScreen" class="tutorial-screen">
+            <div class="tutorial-header">
+                <h2 id="tutorialTitle"></h2>
+                <button id="backButton" class="back-button">Back to Menu</button>
+            </div>
+
+            <div id="stepIndicator" class="step-indicator"></div>
+
+            <div class="step-content">
+                <div class="drawing-area">
+                    <img id="stepImage" src="" alt="Drawing step">
+                </div>
+                <div class="instruction-area">
+                    <div class="instruction-title">📝 Instructions</div>
+                    <div id="stepInstruction" class="step-instruction"></div>
+                </div>
+            </div>
+
+            <div class="navigation">
+                <button id="prevButton" class="nav-button prev-button">← Previous</button>
+                <button id="nextButton" class="nav-button next-button">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="tutorials.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

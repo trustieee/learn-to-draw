@@ -1,0 +1,19 @@
+<svg width="600" height="600" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="600" fill="white"/>
+  <!-- Center circle -->
+  <circle cx="300" cy="200" r="25" fill="none" stroke="black" stroke-width="3"/>
+  
+  <!-- Step 2: Add 6 petals around the center -->
+  <!-- Top petal -->
+  <ellipse cx="300" cy="145" rx="20" ry="35" fill="none" stroke="black" stroke-width="3"/>
+  <!-- Top-right petal -->
+  <ellipse cx="345" cy="165" rx="20" ry="35" fill="none" stroke="black" stroke-width="3" transform="rotate(60 345 165)"/>
+  <!-- Bottom-right petal -->
+  <ellipse cx="345" cy="235" rx="20" ry="35" fill="none" stroke="black" stroke-width="3" transform="rotate(120 345 235)"/>
+  <!-- Bottom petal -->
+  <ellipse cx="300" cy="255" rx="20" ry="35" fill="none" stroke="black" stroke-width="3"/>
+  <!-- Bottom-left petal -->
+  <ellipse cx="255" cy="235" rx="20" ry="35" fill="none" stroke="black" stroke-width="3" transform="rotate(240 255 235)"/>
+  <!-- Top-left petal -->
+  <ellipse cx="255" cy="165" rx="20" ry="35" fill="none" stroke="black" stroke-width="3" transform="rotate(300 255 165)"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg width="600" height="600" xmlns="http://www.w3.org/2000/svg">
+  <rect width="600" height="600" fill="white"/>
+  <!-- Head circle + ears -->
+  <circle cx="300" cy="200" r="100" fill="none" stroke="black" stroke-width="4"/>
+  <!-- Left ear -->
+  <polygon points="240,150 220,100 260,120" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Right ear -->
+  <polygon points="360,150 340,120 380,100" fill="none" stroke="black" stroke-width="4" stroke-linejoin="round"/>
+  
+  <!-- Step 3: Add eyes and nose -->
+  <!-- Left eye -->
+  <circle cx="270" cy="190" r="8" fill="black"/>
+  <!-- Right eye -->
+  <circle cx="330" cy="190" r="8" fill="black"/>
+  <!-- Nose (small triangle) -->
+  <polygon points="300,210 290,225 310,225" fill="black"/>
+</svg>
